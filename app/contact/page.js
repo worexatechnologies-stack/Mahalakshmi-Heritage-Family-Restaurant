@@ -12,13 +12,14 @@ import {
   Phone, 
   CheckCircle2, 
   RotateCcw, 
-  ShieldCheck,
-  CreditCard
+  ShieldCheck
+  // CreditCard
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import Toast from "@/components/Toast";
 import { restaurantInfo } from "@/data/restaurantData";
-import { processRazorpayPayment } from "@/lib/razorpay";
+// import { processRazorpayPayment } from "@/lib/razorpay";
+import { submitTableBooking } from "@/lib/booking";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -33,7 +34,6 @@ export default function ContactPage() {
   });
 
   const [bookingRef, setBookingRef] = useState("");
-  const [paymentDetails, setPaymentDetails] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
@@ -52,29 +52,23 @@ export default function ContactPage() {
     setIsSubmitting(true);
 
     try {
-      await processRazorpayPayment({
+      await submitTableBooking({
         formData,
-        amountInRupees: 100,
-        onSuccess: (paymentInfo) => {
-          setBookingRef(paymentInfo.bookingRef);
-          setPaymentDetails(paymentInfo);
+        onSuccess: (bookingInfo) => {
+          setBookingRef(bookingInfo.bookingRef);
           setIsSubmitting(false);
           setIsSubmitted(true);
-          showToast(`Table reserved! Paid ₹100 (Payment ID: ${paymentInfo.paymentId})`);
+          showToast(`Table booking request sent! (Ref #${bookingInfo.bookingRef})`);
           window.scrollTo({ top: 0, behavior: "smooth" });
         },
         onError: (err) => {
           setIsSubmitting(false);
-          if (!err.cancelled) {
-            alert(err.message || "Payment could not be completed. Please try again.");
-          }
+          alert(err.message || "Booking request could not be submitted. Please try again.");
         },
       });
     } catch (err) {
       setIsSubmitting(false);
-      if (!err.cancelled) {
-        console.warn("Payment error:", err);
-      }
+      console.warn("Booking error:", err);
     }
   };
 
@@ -228,7 +222,7 @@ export default function ContactPage() {
                   {/* Row 2: Email Address (Optional) */}
                   <div>
                     <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-200 mb-1">
-                      Email Address <span className="text-neutral-500 text-[10px] font-normal font-sans">(Optional &mdash; for instant voucher)</span>
+                      Email Address <span className="text-neutral-500 text-[10px] font-normal font-sans">(Optional)</span>
                     </label>
                     <input
                       type="email"
@@ -314,19 +308,19 @@ export default function ContactPage() {
                       {isSubmitting ? (
                         <div className="flex items-center gap-2.5">
                           <div className="w-5 h-5 border-2 border-[#0c0c0d] border-t-transparent rounded-full animate-spin" />
-                          <span>Connecting to Razorpay...</span>
+                          <span>Sending Booking Request...</span>
                         </div>
                       ) : (
                         <>
-                          <CreditCard className="w-5 h-5 text-[#0c0c0d]" />
-                          <span>Pay ₹100 &amp; Book My Seats</span>
+                          <CalendarCheck className="w-5 h-5 text-[#0c0c0d]" />
+                          <span>Book My Seats</span>
                         </>
                       )}
                     </button>
 
                     <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-neutral-300 mt-3.5 mb-2 text-center leading-relaxed px-1">
                       <ShieldCheck className="w-4 h-4 text-[#cba158] flex-shrink-0" />
-                      <span>Secured by Razorpay &bull; UPI, Cards, NetBanking &bull; Instant Confirmation</span>
+                      <span>No Advance Payment Required &bull; Instant Booking Request</span>
                     </div>
                   </div>
 
@@ -348,7 +342,7 @@ export default function ContactPage() {
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 mb-2.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-[11px] uppercase font-mono tracking-widest text-emerald-400 font-bold">
-                Payment Verified &bull; ₹100.00 Paid
+                Booking Request Sent &bull; No Payment Required
               </span>
             </div>
 
@@ -392,13 +386,6 @@ export default function ContactPage() {
                 <span className="text-neutral-400">Guest Contact Phone:</span>
                 <span className="font-medium text-neutral-200">{formData.phone}</span>
               </div>
-
-              {paymentDetails?.paymentId && (
-                <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs sm:text-sm">
-                  <span className="text-neutral-400">Razorpay Transaction ID:</span>
-                  <span className="font-mono text-emerald-400 font-medium text-xs">{paymentDetails.paymentId}</span>
-                </div>
-              )}
             </div>
 
             {/* Notification Notice */}

@@ -6,10 +6,11 @@ import {
   Gift, 
   CheckCircle2, 
   ShieldCheck,
-  RotateCcw,
-  CreditCard
+  RotateCcw
+  // CreditCard
 } from "lucide-react";
-import { processRazorpayPayment } from "@/lib/razorpay";
+// import { processRazorpayPayment } from "@/lib/razorpay";
+import { submitTableBooking } from "@/lib/booking";
 
 export default function EventBookingSection({ onBookingSuccess }) {
   const [formData, setFormData] = useState({
@@ -23,7 +24,7 @@ export default function EventBookingSection({ onBookingSuccess }) {
     notes: ""
   });
 
-  const [paymentDetails, setPaymentDetails] = useState(null);
+  const [bookingDetails, setBookingDetails] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -32,29 +33,24 @@ export default function EventBookingSection({ onBookingSuccess }) {
     setIsSubmitting(true);
 
     try {
-      await processRazorpayPayment({
+      await submitTableBooking({
         formData,
-        amountInRupees: 100,
-        onSuccess: (paymentInfo) => {
-          setPaymentDetails(paymentInfo);
+        onSuccess: (bookingInfo) => {
+          setBookingDetails(bookingInfo);
           setIsSubmitting(false);
           setIsSubmitted(true);
           if (onBookingSuccess) {
-            onBookingSuccess(`Table reserved! Paid ₹100 (Payment ID: ${paymentInfo.paymentId})`);
+            onBookingSuccess(`Table booking request sent! (Ref #${bookingInfo.bookingRef})`);
           }
         },
         onError: (err) => {
           setIsSubmitting(false);
-          if (!err.cancelled) {
-            alert(err.message || "Payment could not be completed. Please try again.");
-          }
+          alert(err.message || "Booking request could not be submitted. Please try again.");
         },
       });
     } catch (err) {
       setIsSubmitting(false);
-      if (!err.cancelled) {
-        console.warn("Payment error:", err);
-      }
+      console.warn("Booking error:", err);
     }
   };
 
@@ -175,7 +171,7 @@ export default function EventBookingSection({ onBookingSuccess }) {
                   {/* Row 2: Email Address (Optional) */}
                   <div>
                     <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-200 mb-1">
-                      Email Address <span className="text-neutral-500 text-[10px] font-normal font-sans">(Optional &mdash; for instant voucher)</span>
+                      Email Address <span className="text-neutral-500 text-[10px] font-normal font-sans">(Optional)</span>
                     </label>
                     <input
                       type="email"
@@ -261,19 +257,19 @@ export default function EventBookingSection({ onBookingSuccess }) {
                       {isSubmitting ? (
                         <div className="flex items-center gap-2.5">
                           <div className="w-5 h-5 border-2 border-[#0c0c0d] border-t-transparent rounded-full animate-spin" />
-                          <span>Connecting to Razorpay...</span>
+                          <span>Sending Booking Request...</span>
                         </div>
                       ) : (
                         <>
-                          <CreditCard className="w-5 h-5 text-[#0c0c0d]" />
-                          <span>Pay ₹100 &amp; Book My Seats</span>
+                          <CalendarCheck className="w-5 h-5 text-[#0c0c0d]" />
+                          <span>Book My Seats</span>
                         </>
                       )}
                     </button>
 
                     <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-neutral-300 mt-3.5 mb-2 text-center leading-relaxed px-1">
                       <ShieldCheck className="w-4 h-4 text-[#cba158] flex-shrink-0" />
-                      <span>Secured by Razorpay &bull; UPI, Cards, NetBanking &bull; Instant Confirmation</span>
+                      <span>No Advance Payment Required &bull; Instant Booking Request</span>
                     </div>
                   </div>
 
@@ -290,7 +286,7 @@ export default function EventBookingSection({ onBookingSuccess }) {
             </div>
 
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs uppercase font-mono tracking-wider font-semibold mb-3">
-              <span>Payment Verified &bull; ₹100.00 Paid</span>
+              <span>Booking Request Sent &bull; No Payment Required</span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-serif text-[#f4ede4] uppercase">
@@ -314,20 +310,14 @@ export default function EventBookingSection({ onBookingSuccess }) {
                 <span className="text-neutral-400 font-medium">Seats:</span>
                 <span className="text-white font-medium">{formData.seats}</span>
               </div>
-              <div className="flex justify-between border-b border-white/10 pb-2">
+              <div className={`flex justify-between ${bookingDetails?.bookingRef ? "border-b border-white/10 pb-2" : ""}`}>
                 <span className="text-neutral-400 font-medium">Contact Phone:</span>
                 <span className="text-white font-medium">{formData.phone}</span>
               </div>
-              {paymentDetails?.bookingRef && (
-                <div className="flex justify-between border-b border-white/10 pb-2">
-                  <span className="text-neutral-400 font-medium">Booking Ref:</span>
-                  <span className="text-[#cba158] font-bold font-mono">#{paymentDetails.bookingRef}</span>
-                </div>
-              )}
-              {paymentDetails?.paymentId && (
+              {bookingDetails?.bookingRef && (
                 <div className="flex justify-between">
-                  <span className="text-neutral-400 font-medium">Razorpay ID:</span>
-                  <span className="text-emerald-400 font-medium font-mono text-xs">{paymentDetails.paymentId}</span>
+                  <span className="text-neutral-400 font-medium">Booking Ref:</span>
+                  <span className="text-[#cba158] font-bold font-mono">#{bookingDetails.bookingRef}</span>
                 </div>
               )}
             </div>

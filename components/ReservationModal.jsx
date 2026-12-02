@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { X, CheckCircle2, CalendarCheck, Clock, Users, Gift, Phone, RotateCcw, ShieldCheck, CreditCard } from "lucide-react";
+import { X, CheckCircle2, CalendarCheck, Gift, RotateCcw, ShieldCheck } from "lucide-react";
 import { restaurantInfo } from "@/data/restaurantData";
-import { processRazorpayPayment } from "@/lib/razorpay";
+// import { processRazorpayPayment } from "@/lib/razorpay";
+import { submitTableBooking } from "@/lib/booking";
 
 export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) {
   const [formData, setFormData] = useState({
@@ -19,7 +20,6 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
   });
 
   const [bookingRef, setBookingRef] = useState("");
-  const [paymentDetails, setPaymentDetails] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -30,30 +30,24 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
     setIsSubmitting(true);
 
     try {
-      await processRazorpayPayment({
+      await submitTableBooking({
         formData,
-        amountInRupees: 100,
-        onSuccess: (paymentInfo) => {
-          setBookingRef(paymentInfo.bookingRef);
-          setPaymentDetails(paymentInfo);
+        onSuccess: (bookingInfo) => {
+          setBookingRef(bookingInfo.bookingRef);
           setIsSubmitting(false);
           setIsSubmitted(true);
           if (onBookingSuccess) {
-            onBookingSuccess(`Table reserved! Paid ₹100 (Ref #${paymentInfo.bookingRef})`);
+            onBookingSuccess(`Table booking request sent! (Ref #${bookingInfo.bookingRef})`);
           }
         },
         onError: (err) => {
           setIsSubmitting(false);
-          if (!err.cancelled) {
-            alert(err.message || "Payment could not be completed. Please try again.");
-          }
+          alert(err.message || "Booking request could not be submitted. Please try again.");
         },
       });
     } catch (err) {
       setIsSubmitting(false);
-      if (!err.cancelled) {
-        console.warn("Payment error:", err);
-      }
+      console.warn("Booking error:", err);
     }
   };
 
@@ -266,19 +260,19 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
                 {isSubmitting ? (
                   <div className="flex items-center gap-2">
                     <div className="w-4 h-4 border-2 border-[#0c0c0d] border-t-transparent rounded-full animate-spin" />
-                    <span>Connecting to Razorpay...</span>
+                    <span>Sending Booking Request...</span>
                   </div>
                 ) : (
                   <>
-                    <CreditCard className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#0c0c0d]" />
-                    <span>Pay ₹100 &amp; Book My Seats</span>
+                    <CalendarCheck className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#0c0c0d]" />
+                    <span>Book My Seats</span>
                   </>
                 )}
               </button>
 
               <div className="flex items-center justify-center gap-1.5 text-[10px] sm:text-xs text-neutral-400 mt-2 text-center">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#cba158] flex-shrink-0" />
-                <span>Secured by Razorpay &bull; UPI, Cards, NetBanking</span>
+                <span>No Advance Payment Required &bull; Instant Booking Request</span>
               </div>
             </div>
 
@@ -310,7 +304,7 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 mb-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-[10.5px] uppercase font-mono tracking-widest text-emerald-400 font-bold">
-              Payment Verified &bull; ₹100.00 Paid
+              Booking Request Sent &bull; No Payment Required
             </span>
           </div>
 
@@ -348,15 +342,6 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
               <span className="text-neutral-400">Phone:</span>
               <span className="font-medium text-neutral-200">{formData.phone}</span>
             </div>
-
-            {paymentDetails?.paymentId && (
-              <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-neutral-400">Razorpay ID:</span>
-                <span className="font-mono text-[#cba158] font-bold text-[11px] truncate max-w-[200px]">
-                  {paymentDetails.paymentId}
-                </span>
-              </div>
-            )}
           </div>
 
           {/* Notification Notice */}
