@@ -66,23 +66,23 @@ export default function Navbar({ onBookTable }) {
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
             
             {/* Left: Event Title with glowing amber dot */}
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <span className="relative flex h-2 w-2 flex-shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500 shadow-[0_0_8px_#f59e0b]" />
               </span>
               <span className="tracking-wide uppercase font-medium truncate text-[10px] sm:text-xs">
                 <span className="text-[#cba158] font-bold">
-                  {eventDateLabel ? `THIS SUNDAY (${eventDateLabel}):` : "THIS SUNDAY:"}
-                </span>{" "}
-                Grand Heritage Feast &amp; Live Music Gala
+                  {eventDateLabel ? `SUNDAY (${eventDateLabel})` : "THIS SUNDAY"}
+                </span>
+                <span className="hidden sm:inline">: Grand Heritage Feast &amp; Live Music</span>
               </span>
             </div>
 
             {/* Right: Real-time Countdown Timer & Small Book Table Button */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-              <div className="flex items-center gap-1 sm:gap-1.5 font-mono text-[10px] sm:text-xs text-[#f4ede4] bg-black/40 border border-white/10 px-2 py-0.5 rounded">
-                <Clock className="w-3 h-3 text-[#cba158]" />
+            <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+              <div className="flex items-center gap-1 sm:gap-1.5 font-mono text-[10px] sm:text-xs text-[#f4ede4] bg-black/40 border border-white/10 px-1.5 sm:px-2 py-0.5 rounded">
+                <Clock className="w-3 h-3 text-[#cba158] hidden xs:block sm:block" />
                 <span>{timeLeft.days}d</span>
                 <span className="text-[#cba158]">:</span>
                 <span>{String(timeLeft.hours).padStart(2, "0")}h</span>
@@ -94,9 +94,10 @@ export default function Navbar({ onBookTable }) {
 
               <button
                 onClick={onBookTable}
-                className="bg-[#cba158] hover:bg-[#dcb56d] text-[#0c0c0d] font-bold text-[10px] sm:text-[11px] uppercase tracking-wider px-2.5 sm:px-3.5 py-1 rounded transition duration-200 flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                className="bg-[#cba158] hover:bg-[#dcb56d] text-[#0c0c0d] font-bold text-[10px] sm:text-[11px] uppercase tracking-wider px-2 sm:px-3.5 py-1 rounded transition duration-200 flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
-                <span>BOOK TABLE</span>
+                <span className="sm:hidden">BOOK</span>
+                <span className="hidden sm:inline">BOOK TABLE</span>
                 <ArrowRight className="w-3 h-3" />
               </button>
             </div>

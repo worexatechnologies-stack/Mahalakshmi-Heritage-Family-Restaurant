@@ -14,17 +14,17 @@ export default function PromotionalBanner({ onOpenReservation }) {
     <div className="flex items-center space-x-6 sm:space-x-10 lg:space-x-12 px-6 sm:px-10 lg:px-12 whitespace-nowrap">
       
       {/* Category / Sub-label */}
-      <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#a69e92] font-medium selection:bg-[#cba158] selection:text-[#0c0c0d]">
-        MISSING THAT WEEKEND BUZZ?
+      <span className="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[#a69e92] font-medium selection:bg-[#cba158] selection:text-[#0c0c0d]">
+        SUNDAY SPECIAL
       </span>
 
       <span className="text-[#cba158]/50 text-xs">✦</span>
 
       {/* Main Core Offer */}
-      <div className="flex items-center gap-2 text-xs sm:text-sm lg:text-base tracking-[0.18em] uppercase text-[#f4ede4] selection:bg-[#cba158] selection:text-[#0c0c0d]">
-        <span className="font-semibold text-white">1+1 BEER ON TAP</span>
+      <div className="flex items-center gap-2 text-xs sm:text-sm lg:text-base tracking-[0.16em] uppercase text-[#f4ede4] selection:bg-[#cba158] selection:text-[#0c0c0d]">
+        <span className="font-semibold text-white">1+1 BEER</span>
         <span className="text-[#cba158] font-serif italic font-normal px-0.5">&amp;</span>
-        <span className="font-semibold text-white">UNLIMITED HERITAGE SPREAD</span>
+        <span className="font-semibold text-white">UNLIMITED FEAST</span>
       </div>
 
       <span className="text-[#cba158]/50 text-xs">✦</span>
@@ -35,15 +35,7 @@ export default function PromotionalBanner({ onOpenReservation }) {
         <span className="font-serif font-bold text-sm sm:text-base lg:text-lg text-[#cba158]">
           ₹999/-
         </span>
-        <span className="text-[10.5px] sm:text-xs text-neutral-400 font-light">ALL-INCLUSIVE</span>
       </div>
-
-      <span className="text-[#cba158]/50 text-xs">✦</span>
-
-      {/* Slogan from creative interpretation */}
-      <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#e0baa2] font-serif italic selection:bg-[#cba158] selection:text-[#0c0c0d]">
-        COME HUNGRY, LEAVE HAPPY!
-      </span>
 
       <span className="text-[#cba158]/50 text-xs">✦</span>
 

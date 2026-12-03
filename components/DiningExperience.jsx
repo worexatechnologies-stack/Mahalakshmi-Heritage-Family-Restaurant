@@ -137,7 +137,7 @@ export default function DiningExperience({ onOpenReservation }) {
   return (
     <section
       id="gallery"
-      className="py-18 sm:py-24 lg:py-32 bg-[#08080a] relative overflow-hidden border-t border-white/5"
+      className="py-12 sm:py-20 lg:py-28 bg-[#08080a] relative overflow-hidden border-t border-white/5"
     >
       {/* Anchors for navigation links */}
       <div id="about" className="absolute -top-28" />
@@ -150,13 +150,13 @@ export default function DiningExperience({ onOpenReservation }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* ===================== SECTION HEADER ===================== */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-serif text-[#f4ede4] tracking-tight leading-tight">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif text-[#f4ede4] tracking-tight leading-tight">
             A Glimpse of <span className="text-[#cba158]">Our World</span>
           </h2>
 
-          <p className="mt-3 text-xs sm:text-sm lg:text-base text-neutral-400 font-light max-w-xl mx-auto leading-relaxed select-text">
-            Explore our reception &amp; dining hall, open-air palm garden walkway, cozy private gazebos, and climate-controlled family dining.
+          <p className="mt-2.5 text-xs sm:text-sm lg:text-base text-neutral-400 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed select-text">
+            Explore our AC dining hall, palm garden walkway, and private cabanas.
           </p>
         </div>
 

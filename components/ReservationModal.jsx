@@ -104,28 +104,29 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <div className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full font-medium">
-                <Gift className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Free Royal Platter</span>
-              </div>
-              <button
-                onClick={handleReset}
-                className="text-neutral-400 hover:text-white p-1.5 rounded-full hover:bg-neutral-800/80 transition cursor-pointer"
-                aria-label="Close dialog"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+            <button
+              onClick={handleReset}
+              className="text-neutral-400 hover:text-white p-1.5 rounded-full hover:bg-neutral-800/80 transition cursor-pointer"
+              aria-label="Close dialog"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
-          {/* Subtitle & Mobile Platter Badge */}
-          <div className="relative z-10 flex items-center justify-between text-[11px] text-neutral-300 pt-2 pb-1">
-            <p className="truncate text-neutral-300 font-light">
-              The Grand Sunday Heritage Feast &amp; Gala
-            </p>
-            <span className="sm:hidden text-emerald-400 text-[10px] bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex-shrink-0 font-medium">
-              Free Royal Platter
+          {/* Highlighted ₹999 Offer Tag & Perk Strip */}
+          <div className="relative z-10 flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-2.5 pb-1">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#cba158]/20 to-[#cba158]/10 border border-[#cba158]/55 shadow-[0_0_15px_rgba(203,161,88,0.15)]">
+              <span className="px-1.5 py-0.5 rounded bg-[#cba158] text-[#0c0c0d] font-mono text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-wider">
+                ₹999 Offer
+              </span>
+              <span className="text-[11px] sm:text-xs text-[#f4ede4] font-medium whitespace-nowrap">
+                1+1 Beer &amp; Unlimited Feast
+              </span>
+            </div>
+
+            <span className="inline-flex items-center gap-1 text-emerald-400 text-[10px] sm:text-[11px] bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-lg font-medium whitespace-nowrap">
+              <Gift className="w-3 h-3 text-emerald-400 flex-shrink-0" />
+              <span>Free Royal Platter</span>
             </span>
           </div>
 
@@ -239,7 +240,7 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
                 type="text"
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                placeholder="Celebration, high chair needed, dietary restrictions, less spicy..."
+                placeholder="Celebration, dietary notes, or seating..."
                 className="w-full h-9 sm:h-10 bg-[#1c1c20] border border-white/15 focus:border-[#cba158] rounded-xl px-2.5 sm:px-3 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none transition shadow-inner"
               />
             </div>
@@ -247,7 +248,7 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
             {/* Priority Seating Guarantee Notice */}
             <div className="flex items-center gap-2 text-[10px] sm:text-xs text-neutral-400 py-0.5">
               <div className="w-1.5 h-1.5 rounded-full bg-[#cba158] animate-ping flex-shrink-0" />
-              <span>Tables are prepared 15 mins prior with priority seating for pre-bookings.</span>
+              <span>Tables prepared 15 mins prior for pre-bookings.</span>
             </div>
 
             {/* Submit Action */}
@@ -272,7 +273,7 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
 
               <div className="flex items-center justify-center gap-1.5 text-[10px] sm:text-xs text-neutral-400 mt-2 text-center">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#cba158] flex-shrink-0" />
-                <span>No Advance Payment Required &bull; Instant Booking Request</span>
+                <span>No Advance Payment &bull; Instant Booking Request</span>
               </div>
             </div>
 

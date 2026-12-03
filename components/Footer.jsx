@@ -43,12 +43,12 @@ export default function Footer({ onSubscribe }) {
         
         {/* Floating White / Light Card Container */}
         <div className="bg-[#f7f4ee] text-[#1c1a17] rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-14 shadow-2xl border border-white/40">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
             
             {/* Left Column: Brand & Socials (5 cols) */}
-            <div className="lg:col-span-5 space-y-3">
+            <div className="col-span-2 lg:col-span-5 space-y-3">
               <div className="flex items-center gap-3">
-                <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#cba158]/80 bg-[#101114] flex-shrink-0 shadow-sm">
+                <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#cba158]/80 bg-[#101114] flex-shrink-0 shadow-sm">
                   <Image
                     src="/logo.png"
                     alt="Mahalakshmi Spice Heritage"
@@ -66,11 +66,11 @@ export default function Footer({ onSubscribe }) {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-[#4a4742] leading-relaxed max-w-sm">
-                Mahalakshmi Spice Heritage is a family restaurant dedicated to celebrating the richness of traditional Indian cuisine with authentic recipes, clay tandoor specialities, and warm hospitality.
+                Authentic Indian cuisine, clay tandoor specialities, and warm family hospitality.
               </p>
 
               {/* Contact Button */}
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   href="/contact"
                   data-page="true"
@@ -83,7 +83,7 @@ export default function Footer({ onSubscribe }) {
             </div>
 
             {/* Quick Links Column (3 cols) */}
-            <div className="lg:col-span-3 space-y-2 sm:space-y-3">
+            <div className="col-span-1 lg:col-span-3 space-y-2 sm:space-y-3">
               <h5 className="text-xs uppercase tracking-widest font-bold text-[#1c1a17]">
                 Quick Links
               </h5>
@@ -95,62 +95,59 @@ export default function Footer({ onSubscribe }) {
                 </li>
                 <li>
                   <a href="#gallery" className="hover:text-[#cba158] transition duration-200">
-                    A Glimpse of Our World
+                    Our World
                   </a>
                 </li>
                 <li>
                   <a href="#videos" className="hover:text-[#cba158] transition duration-200">
-                    Event Reels &amp; Videos
+                    Event Reels
                   </a>
                 </li>
                 <li>
                   <Link
                     href="/contact"
                     data-page="true"
-                    className="hover:text-[#cba158] transition duration-200 flex items-center justify-between group/link font-medium text-[#1c1a17]"
+                    className="hover:text-[#cba158] transition duration-200 inline-flex items-center gap-2 group/link font-medium text-[#1c1a17]"
                   >
                     <span>Contact Us</span>
-                    <span className="text-[9px] bg-[#cba158]/20 group-hover/link:bg-[#cba158] group-hover/link:text-[#0c0c0d] text-[#cba158] px-1.5 py-0.5 rounded font-mono uppercase font-bold tracking-wider">
-                      PAGE
-                    </span>
                   </Link>
                 </li>
               </ul>
             </div>
 
             {/* Discover Dining Spaces Column (4 cols) */}
-            <div className="lg:col-span-4 space-y-2 sm:space-y-3">
+            <div className="col-span-1 lg:col-span-4 space-y-2 sm:space-y-3">
               <h5 className="text-xs uppercase tracking-widest font-bold text-[#1c1a17]">
                 Dining Spaces
               </h5>
-              <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-[#5a5650]">
-                <li><a href="#gallery" className="hover:text-[#cba158] transition">Executive AC Dining Hall</a></li>
-                <li><a href="#gallery" className="hover:text-[#cba158] transition">Palm Grove Promenade &amp; Walkway</a></li>
-                <li><a href="#gallery" className="hover:text-[#cba158] transition">Private Gazebos &amp; Cabanas</a></li>
-                <li><a href="#gallery" className="hover:text-[#cba158] transition">Iconic Highway Landmark</a></li>
+              <ul className="space-y-2 text-xs sm:text-sm text-[#5a5650]">
+                <li><a href="#gallery" className="hover:text-[#cba158] transition">Executive AC Hall</a></li>
+                <li><a href="#gallery" className="hover:text-[#cba158] transition">Palm Walkway</a></li>
+                <li><a href="#gallery" className="hover:text-[#cba158] transition">Private Cabanas</a></li>
+                <li><a href="#gallery" className="hover:text-[#cba158] transition">Highway Landmark</a></li>
               </ul>
+            </div>
 
-              {/* Quick newsletter subscribe */}
-              <div className="pt-2">
-                <form onSubmit={handleSubscribe}>
-                  <div className="flex items-center rounded-xl bg-white border border-[#dfd9ce] p-1.5 focus-within:border-[#cba158] transition shadow-inner">
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@gmail.com"
-                      className="w-full bg-transparent px-2.5 py-1.5 text-xs sm:text-sm text-[#1c1a17] placeholder-[#9a958e] focus:outline-none min-w-0"
-                    />
-                    <button
-                      type="submit"
-                      className="bg-[#1c1a17] hover:bg-[#cba158] text-white hover:text-[#0c0c0d] font-semibold text-[11px] sm:text-xs uppercase tracking-wider px-3 sm:px-3.5 py-2 rounded-lg transition flex-shrink-0"
-                    >
-                      {isSubscribed ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : "Join"}
-                    </button>
-                  </div>
-                </form>
-              </div>
+            {/* Quick newsletter subscribe */}
+            <div className="col-span-2 lg:col-span-4 lg:col-start-9">
+              <form onSubmit={handleSubscribe}>
+                <div className="flex items-center rounded-xl bg-white border border-[#dfd9ce] p-1.5 focus-within:border-[#cba158] transition shadow-inner">
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@gmail.com"
+                    className="w-full bg-transparent px-2.5 py-1.5 text-xs sm:text-sm text-[#1c1a17] placeholder-[#9a958e] focus:outline-none min-w-0"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-[#1c1a17] hover:bg-[#cba158] text-white hover:text-[#0c0c0d] font-semibold text-[11px] sm:text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg transition flex-shrink-0"
+                  >
+                    {isSubscribed ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : "Join"}
+                  </button>
+                </div>
+              </form>
             </div>
 
           </div>

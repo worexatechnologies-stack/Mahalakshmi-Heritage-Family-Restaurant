@@ -140,12 +140,12 @@ export default function ContactPage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-12 items-center">
                 
                 {/* LEFT COLUMN: Brand Context, Perk & Special Requests (5 cols) */}
-                <div className="lg:col-span-5 space-y-4">
+                <div className="lg:col-span-5 space-y-3.5 sm:space-y-4 text-center lg:text-left">
                   
                   {/* Category Pill */}
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#cba158]/40 bg-[#cba158]/10 text-[10px] sm:text-xs uppercase font-mono tracking-widest text-[#cba158] font-bold shadow-sm">
                     <CalendarCheck className="w-3.5 h-3.5 text-[#cba158]" />
-                    <span>GUEST CONTACT &amp; TABLE RESERVATIONS</span>
+                    <span>TABLE RESERVATIONS</span>
                   </div>
 
                   {/* Headline & Subtitle */}
@@ -153,35 +153,46 @@ export default function ContactPage() {
                     <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl xl:text-5xl uppercase tracking-tight text-[#f4ede4] font-normal leading-tight">
                       Reserve Your Table
                     </h1>
-                    <p className="mt-1.5 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
-                      Pre-book your table for <span className="text-[#cba158] font-medium">The Grand Sunday Heritage Feast &amp; Gala</span> or daily family dining.
+                    <p className="mt-1.5 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-md mx-auto lg:mx-0">
+                      Book your table for <span className="text-[#cba158] font-medium">Sunday Heritage Gala</span> or daily family dining.
                     </p>
                   </div>
 
-                  {/* Complimentary Platter Perk Badge */}
-                  <div className="inline-flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3.5 py-1.5 rounded-xl font-medium shadow-sm">
-                    <Gift className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    <span>Complimentary Royal Platter with Every Pre-Booking</span>
+                  {/* Highlighted ₹999 Sunday Offer Tag & Perk */}
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#cba158]/20 via-[#e2c17c]/15 to-[#cba158]/10 border border-[#cba158]/60 shadow-[0_0_20px_rgba(203,161,88,0.18)]">
+                      <span className="px-1.5 py-0.5 rounded-md bg-[#cba158] text-[#0c0c0d] font-mono text-[10px] font-extrabold uppercase tracking-wider">
+                        ₹999 Offer
+                      </span>
+                      <span className="text-xs text-[#f4ede4] font-medium">
+                        1+1 Beer &amp; Unlimited Feast
+                      </span>
+                    </div>
+
+                    <div className="inline-flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-xl font-medium shadow-sm">
+                      <Gift className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                      <span>Free Royal Platter</span>
+                    </div>
                   </div>
 
                   {/* Special Requests / Dietary Notes Field */}
-                  <div className="pt-1">
+                  <div className="pt-1 text-left">
                     <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">
-                      Special Requests / Occasion Notes
+                      Special Requests <span className="text-neutral-500 text-[10px] font-normal normal-case">(Optional)</span>
                     </label>
                     <textarea
-                      rows={3}
+                      rows={2}
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      placeholder="Mention celebrations (Birthday / Anniversary), high chair needed, dietary preferences (Jain / Less Spicy), or preferred seating area..."
+                      placeholder="Celebrations, dietary preferences, or seating notes..."
                       className="w-full bg-[#1a1916] border border-white/15 focus:border-[#cba158] rounded-xl p-3 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none transition shadow-inner resize-none leading-relaxed"
                     />
                   </div>
 
                   {/* Priority Guarantee Note */}
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center gap-2.5 text-[11px] text-neutral-300">
+                  <div className="p-2.5 sm:p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center lg:justify-start gap-2.5 text-[11px] text-neutral-300">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#cba158] animate-ping flex-shrink-0" />
-                    <span>Tables are prepared 15 mins prior with priority seating for pre-bookings.</span>
+                    <span>Tables prepared 15 mins prior for pre-bookings.</span>
                   </div>
 
                 </div>
@@ -318,9 +329,9 @@ export default function ContactPage() {
                       )}
                     </button>
 
-                    <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-neutral-300 mt-3.5 mb-2 text-center leading-relaxed px-1">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-xs text-neutral-300 mt-3 mb-1 text-center leading-relaxed px-1">
                       <ShieldCheck className="w-4 h-4 text-[#cba158] flex-shrink-0" />
-                      <span>No Advance Payment Required &bull; Instant Booking Request</span>
+                      <span>No Advance Payment &bull; Instant Booking Request</span>
                     </div>
                   </div>
 

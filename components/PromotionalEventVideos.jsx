@@ -6,26 +6,26 @@ import { Volume2, VolumeX, Maximize2, Film, Play, Pause, Loader2, RotateCcw } fr
 const REELS = [
   {
     id: "01",
-    badgeLabel: "DIRECTORIAL MASTER",
-    title: "MAHALAKSHMI GRAND GALA PRODUCTION FILM",
+    badgeLabel: "EVENT FILM",
+    title: "Grand Gala Showcase",
     src: "/FINAL-01.mp4",
   },
   {
     id: "02",
     badgeLabel: "CHEF ARTISTRY",
-    title: "LIVE CLAY TANDOOR & ROYAL FIRE KITCHEN",
+    title: "Live Clay Tandoor",
     src: "/1.mp4",
   },
   {
     id: "03",
     badgeLabel: "ROYAL AMBIENCE",
-    title: "TWILIGHT CABANAS & PALM PROMENADE",
+    title: "Twilight Cabanas & Palms",
     src: "/2.mp4",
   },
   {
     id: "04",
-    badgeLabel: "FESTIVE MELODIES",
-    title: "HERITAGE JOY & LIVE ACOUSTIC STRINGS",
+    badgeLabel: "LIVE MUSIC",
+    title: "Acoustic Melodies",
     src: "/3.mp4",
   },
 ];
@@ -393,7 +393,7 @@ export default function PromotionalEventVideos({ onOpenReservation }) {
   return (
     <section
       id="videos"
-      className="py-14 sm:py-20 lg:py-24 bg-[#0a0a0c] relative overflow-hidden border-t border-[#cba158]/20"
+      className="py-12 sm:py-20 lg:py-24 bg-[#0a0a0c] relative overflow-hidden border-t border-[#cba158]/20"
     >
       {/* Background Subtle Ambience Glow - GPU Promoted */}
       <div 
@@ -408,21 +408,21 @@ export default function PromotionalEventVideos({ onOpenReservation }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         {/* Section Title Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#cba158]/40 bg-[#cba158]/10 text-xs uppercase font-mono tracking-widest text-[#cba158] font-bold mb-3 shadow-sm">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#cba158]/40 bg-[#cba158]/10 text-[10.5px] sm:text-xs uppercase font-mono tracking-widest text-[#cba158] font-bold mb-3 shadow-sm">
             <Film className="w-3.5 h-3.5 text-[#cba158]" />
-            <span>PROMOTIONAL EVENT FILM SHOWCASE</span>
+            <span>EVENT HIGHLIGHTS</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#f4ede4] uppercase font-normal tracking-tight">
-            A Glimpse Of The Gala In Motion
+          <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl text-[#f4ede4] uppercase font-normal tracking-tight">
+            The Gala In Motion
           </h2>
-          <p className="mt-3 text-xs sm:text-base text-neutral-300 font-light max-w-xl mx-auto leading-relaxed">
-            Experience the royal atmosphere, authentic clay tandoor counters, acoustic melodies, and festive family dining captured live.
+          <p className="mt-2.5 text-xs sm:text-base text-neutral-300 font-light max-w-md sm:max-w-xl mx-auto leading-relaxed">
+            Live clay tandoor counters, acoustic melodies, and festive family dining.
           </p>
         </div>
 
         {/* ===================== ALL 4 DEDICATED VIDEO CARDS (GRID OF VIDEO-ONLY CARDS) ===================== */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 xl:gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 xl:gap-8 max-w-[340px] sm:max-w-7xl mx-auto">
           {REELS.map((reel) => (
             <DedicatedVideoCard
               key={reel.id}
