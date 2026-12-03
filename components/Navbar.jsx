@@ -3,16 +3,14 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
-
-// Production Event Target Timestamp: Sunday, Nov 29, 2026 at 23:59:59 IST (+05:30)
-// Once this timestamp is reached, the top announcement bar is permanently removed in production.
-const EVENT_TARGET_TIMESTAMP = new Date("2026-11-29T23:59:59+05:30").getTime();
+import { getUpcomingSundayEvent } from "@/lib/sundayEvent";
 
 export default function Navbar({ onBookTable }) {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isEventExpired, setIsEventExpired] = useState(false);
+  const [showAnnouncement, setShowAnnouncement] = useState(false);
+  const [eventDateLabel, setEventDateLabel] = useState("");
   
-  // Real-time Countdown timer for Sunday Nov 29 event
+  // Real-time Countdown timer for the upcoming Sunday event (Mon-Sat active, hidden all day Sunday)
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -28,14 +26,17 @@ export default function Navbar({ onBookTable }) {
 
     const updateCountdown = () => {
       const now = Date.now();
-      const difference = EVENT_TARGET_TIMESTAMP - now;
+      const { isSunday, targetTimestamp, shortDateUpper } = getUpcomingSundayEvent(now);
 
-      // When the countdown completes, mark event as expired to remove only this section
-      if (difference <= 0) {
-        setIsEventExpired(true);
+      if (isSunday) {
+        setShowAnnouncement(false);
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-        return false;
+        return;
       }
+
+      const difference = Math.max(0, targetTimestamp - now);
+      setEventDateLabel(shortDateUpper);
+      setShowAnnouncement(true);
 
       const days = Math.floor(difference / (1000 * 60 * 60 * 24));
       const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -43,21 +44,11 @@ export default function Navbar({ onBookTable }) {
       const seconds = Math.floor((difference % (1000 * 60)) / 1000);
 
       setTimeLeft({ days, hours, minutes, seconds });
-      return true;
     };
 
-    // Initial check
-    const isRunning = updateCountdown();
-    if (!isRunning) {
-      return () => window.removeEventListener("scroll", handleScroll);
-    }
-
-    const timer = setInterval(() => {
-      const active = updateCountdown();
-      if (!active) {
-        clearInterval(timer);
-      }
-    }, 1000);
+    // Initial check & 1s interval (kept running so Sunday -> Monday transition resumes automatically)
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -69,8 +60,8 @@ export default function Navbar({ onBookTable }) {
     <header className="fixed top-0 left-0 right-0 z-50">
       
       {/* ===================== TOP ANNOUNCEMENT BAR ===================== */}
-      {/* Automatically unmounted and removed from the DOM once the countdown reaches 0 in production */}
-      {!isEventExpired && (
+      {/* Automatically hidden all day Sunday (IST) and resumes Monday 12:00 AM IST */}
+      {showAnnouncement && (
         <div className="bg-[#14100b]/95 border-b border-[#3d3221]/70 backdrop-blur-md text-[11px] sm:text-xs text-[#e4c489] py-1.5 px-3 sm:px-6 transition-all duration-300">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
             
@@ -81,7 +72,10 @@ export default function Navbar({ onBookTable }) {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500 shadow-[0_0_8px_#f59e0b]" />
               </span>
               <span className="tracking-wide uppercase font-medium truncate text-[10px] sm:text-xs">
-                <span className="text-[#cba158] font-bold">THIS SUNDAY (NOV 29):</span> Grand Heritage Feast &amp; Live Music Gala
+                <span className="text-[#cba158] font-bold">
+                  {eventDateLabel ? `THIS SUNDAY (${eventDateLabel}):` : "THIS SUNDAY:"}
+                </span>{" "}
+                Grand Heritage Feast &amp; Live Music Gala
               </span>
             </div>
 

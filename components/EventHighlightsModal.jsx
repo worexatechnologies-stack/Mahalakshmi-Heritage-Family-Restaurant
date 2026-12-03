@@ -2,9 +2,12 @@
 
 import Image from "next/image";
 import { X, CalendarCheck, Utensils, Music, Gift, Compass, Check } from "lucide-react";
+import { getUpcomingSundayEvent } from "@/lib/sundayEvent";
 
 export default function EventHighlightsModal({ isOpen, onClose, onBookTable }) {
   if (!isOpen) return null;
+
+  const { shortDateTitle } = getUpcomingSundayEvent();
 
   const highlights = [
     {
@@ -97,7 +100,7 @@ export default function EventHighlightsModal({ isOpen, onClose, onBookTable }) {
         <div className="bg-[#1f1f24] border border-[#2e2e34] rounded-xl p-3.5 sm:p-4 my-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <div>
             <span className="text-neutral-400 block text-[11px]">Event Date &amp; Sessions:</span>
-            <span className="text-white font-medium">Sunday, Nov 29 &bull; Lunch (12:30 PM) &amp; Dinner (07:00 PM)</span>
+            <span className="text-white font-medium">Sunday, {shortDateTitle} &bull; Lunch (12:30 PM) &amp; Dinner (07:00 PM)</span>
           </div>
           <div className="flex items-center gap-1 text-emerald-400 font-medium text-xs">
             <Check className="w-4 h-4" />
