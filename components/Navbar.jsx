@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, Phone } from "lucide-react";
 import { getUpcomingSundayEvent } from "@/lib/sundayEvent";
 
 export default function Navbar({ onBookTable }) {
@@ -138,11 +138,21 @@ export default function Navbar({ onBookTable }) {
               </div>
             </a>
 
-            {/* Right: Outlined BOOK TABLE Button */}
-            <div className="flex items-center flex-shrink-0">
+            {/* Right: Call & BOOK TABLE Buttons */}
+            <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+              <a
+                href="tel:+919148278837"
+                aria-label="Call +91 91482 78837"
+                className="border border-white/20 hover:border-[#cba158] hover:text-[#cba158] text-[#f4ede4] text-[10.5px] sm:text-xs uppercase tracking-wider sm:tracking-widest px-2.5 sm:px-4 py-2 rounded transition duration-200 font-medium whitespace-nowrap active:scale-95 inline-flex items-center gap-1.5 shadow-sm bg-black/30"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#cba158] flex-shrink-0" />
+                <span className="sm:hidden">CALL</span>
+                <span className="hidden sm:inline">CALL NOW</span>
+              </a>
+
               <button
                 onClick={onBookTable}
-                className="border border-[#cba158]/80 hover:border-[#cba158] hover:bg-[#cba158] hover:text-[#0c0c0d] text-[#cba158] text-xs uppercase tracking-widest px-4 sm:px-5 py-2 rounded transition duration-200 font-medium whitespace-nowrap active:scale-95 cursor-pointer shadow-sm"
+                className="border border-[#cba158]/80 hover:border-[#cba158] hover:bg-[#cba158] hover:text-[#0c0c0d] text-[#cba158] text-[10.5px] sm:text-xs uppercase tracking-wider sm:tracking-widest px-3 sm:px-5 py-2 rounded transition duration-200 font-medium whitespace-nowrap active:scale-95 cursor-pointer shadow-sm"
               >
                 BOOK TABLE
               </button>

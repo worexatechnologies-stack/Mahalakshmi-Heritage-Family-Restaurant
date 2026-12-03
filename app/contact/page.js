@@ -309,8 +309,8 @@ export default function ContactPage() {
 
                   </div>
 
-                  {/* Row 4: Submit Button */}
-                  <div className="pt-3 sm:pt-4 pb-2 sm:pb-0">
+                  {/* Row 4: Submit & Direct Contact Buttons */}
+                  <div className="pt-3 sm:pt-4 pb-2 sm:pb-0 space-y-2.5">
                     <button
                       type="submit"
                       disabled={isSubmitting}
@@ -329,7 +329,15 @@ export default function ContactPage() {
                       )}
                     </button>
 
-                    <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-xs text-neutral-300 mt-3 mb-1 text-center leading-relaxed px-1">
+                    <a
+                      href="tel:+919148278837"
+                      className="w-full h-12 sm:h-13 border border-[#cba158]/50 hover:border-[#cba158] bg-[#1a1916] hover:bg-[#cba158]/10 text-[#f4ede4] hover:text-[#cba158] font-semibold text-xs sm:text-sm uppercase tracking-wider rounded-xl transition duration-200 flex items-center justify-center gap-2 active:scale-[0.99]"
+                    >
+                      <Phone className="w-4 h-4 text-[#cba158] flex-shrink-0" />
+                      <span>Contact Us &bull; +91 91482 78837</span>
+                    </a>
+
+                    <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-xs text-neutral-300 pt-1 text-center leading-relaxed px-1">
                       <ShieldCheck className="w-4 h-4 text-[#cba158] flex-shrink-0" />
                       <span>No Advance Payment &bull; Instant Booking Request</span>
                     </div>
