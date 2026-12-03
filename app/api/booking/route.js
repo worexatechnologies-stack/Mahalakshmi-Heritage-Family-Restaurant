@@ -5,6 +5,7 @@ import {
   sanitizeHeaderText,
   sendSmtpEmailNode,
 } from "@/lib/smtp";
+import { getUpcomingSundayEvent } from "@/lib/sundayEvent";
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate",
@@ -63,11 +64,13 @@ export async function POST(request) {
     );
     const subjectName = sanitizeHeaderText(rawName, 80);
 
+    const sundayEvent = getUpcomingSundayEvent();
+
     // Sanitize and HTML-escape guest fields to prevent email HTML injection
     const safeName = escapeHtml(sanitizeHeaderText(rawName, 100));
     const safePhone = escapeHtml(sanitizeHeaderText(rawPhone, 30));
     const safeEmail = escapeHtml(sanitizeHeaderText(rawEmail || "Not provided", 100));
-    const safeDate = escapeHtml(sanitizeHeaderText(data?.date || "Today", 20));
+    const safeDate = escapeHtml(`${sundayEvent.displayDate} (${sundayEvent.isoDate})`);
     const safeTime = escapeHtml(sanitizeHeaderText(data?.time || "7:30 PM", 20));
     const safeSeats = escapeHtml(sanitizeHeaderText(data?.seats || "Family Table", 50));
     const safeSeating = escapeHtml(sanitizeHeaderText(data?.seating || "Executive Family AC Hall", 50));
@@ -91,14 +94,14 @@ export async function POST(request) {
       );
     }
 
-    const emailSubject = `New Table Booking Lead: ${subjectName} (#${safeRef})`;
+    const emailSubject = `Sunday Event Booking Lead (${sundayEvent.shortDateTitle}): ${subjectName} (#${safeRef})`;
     const emailBody = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0c0c0d; color: #f4ede4; padding: 25px; border-radius: 12px; border: 1px solid #cba158;">
         <h2 style="color: #cba158; border-bottom: 1px solid #cba158; padding-bottom: 10px; margin-top: 0;">
-          Mahalakshmi Spice Heritage &mdash; New Table Booking Lead
+          Mahalakshmi Spice Heritage &mdash; Sunday Event Booking Lead
         </h2>
         <p style="font-size: 15px; color: #4ade80;">
-          <strong>&#10003; New Reservation Request (No Advance Payment Collected)</strong>
+          <strong>&#10003; Sunday Heritage Gala Reservation Request (No Advance Payment)</strong>
         </p>
         <table style="width: 100%; border-collapse: collapse; margin-top: 15px; color: #f4ede4;">
           <tr style="border-bottom: 1px solid #2b2b2e;"><td style="padding: 8px 0; color: #a1a1aa;">Booking Ref:</td><td style="padding: 8px 0; font-weight: bold; color: #cba158;">#${safeRefHtml}</td></tr>
@@ -147,8 +150,9 @@ export async function POST(request) {
       {
         success: true,
         bookingRef: safeRef,
+        eventDate: sundayEvent.displayDate,
         emailSent: true,
-        message: "Table reservation request submitted! Our team has received your booking lead.",
+        message: "Sunday event reservation request submitted! Our team has received your booking lead.",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );

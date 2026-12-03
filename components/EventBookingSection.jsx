@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { 
   CalendarCheck, 
   Gift, 
@@ -11,22 +11,27 @@ import {
 } from "lucide-react";
 // import { processRazorpayPayment } from "@/lib/razorpay";
 import { submitTableBooking } from "@/lib/booking";
+import { getUpcomingSundayEvent } from "@/lib/sundayEvent";
 
 export default function EventBookingSection({ onBookingSuccess }) {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    date: new Date().toISOString().split("T")[0],
     time: "19:30",
     seats: "4 Seats (Family Table)",
     seating: "Executive Family AC Hall",
     notes: ""
   });
 
+  const [sundayLabel, setSundayLabel] = useState("");
   const [bookingDetails, setBookingDetails] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    setSundayLabel(getUpcomingSundayEvent().displayDate);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -59,7 +64,6 @@ export default function EventBookingSection({ onBookingSuccess }) {
       name: "",
       phone: "",
       email: "",
-      date: new Date().toISOString().split("T")[0],
       time: "19:30",
       seats: "4 Seats (Family Table)",
       seating: "Executive Family AC Hall",
@@ -94,7 +98,7 @@ export default function EventBookingSection({ onBookingSuccess }) {
                   {/* Category Pill */}
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#cba158]/40 bg-[#cba158]/10 text-[10px] sm:text-xs uppercase font-mono tracking-widest text-[#cba158] font-bold shadow-sm">
                     <CalendarCheck className="w-3.5 h-3.5 text-[#cba158]" />
-                    <span>TABLE RESERVATIONS</span>
+                    <span>SUNDAY EVENT RESERVATIONS</span>
                   </div>
 
                   {/* Headline & Subtitle */}
@@ -103,7 +107,7 @@ export default function EventBookingSection({ onBookingSuccess }) {
                       Reserve Your Table
                     </h2>
                     <p className="mt-1.5 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed select-text max-w-md mx-auto lg:mx-0">
-                      Book your table for <span className="text-[#cba158] font-medium">Sunday Heritage Gala</span> or daily family dining.
+                      Reservations are exclusively for <span className="text-[#cba158] font-medium">{sundayLabel || "this Sunday"}&apos;s Heritage Gala</span>.
                     </p>
                   </div>
 
@@ -193,24 +197,8 @@ export default function EventBookingSection({ onBookingSuccess }) {
                     />
                   </div>
 
-                  {/* Row 3: Date, Time Slot, and Number of Seats */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    
-                    {/* Date */}
-                    <div>
-                      <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-200 mb-1">
-                        Date <span className="text-[#cba158]">*</span>
-                      </label>
-                      <input
-                        type="date"
-                        required
-                        suppressHydrationWarning
-                        min={new Date().toISOString().split("T")[0]}
-                        value={formData.date}
-                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                        className="w-full h-11 sm:h-12 bg-[#1a1916] border border-white/15 focus:border-[#cba158] rounded-xl px-3 text-xs sm:text-sm text-white focus:outline-none cursor-pointer transition shadow-inner"
-                      />
-                    </div>
+                  {/* Row 3: Time Slot and Number of Seats (Sunday Event Only) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                     {/* Time Slot */}
                     <div>
@@ -314,8 +302,8 @@ export default function EventBookingSection({ onBookingSuccess }) {
                 <span className="text-white font-bold">{formData.name}</span>
               </div>
               <div className="flex justify-between border-b border-white/10 pb-2">
-                <span className="text-neutral-400 font-medium">Date &amp; Time:</span>
-                <span className="text-[#cba158] font-bold">{formData.date} &bull; {formData.time}</span>
+                <span className="text-neutral-400 font-medium">Event Date &amp; Time:</span>
+                <span className="text-[#cba158] font-bold">{bookingDetails?.eventDate || sundayLabel || "This Sunday"} &bull; {formData.time}</span>
               </div>
               <div className="flex justify-between border-b border-white/10 pb-2">
                 <span className="text-neutral-400 font-medium">Seats:</span>

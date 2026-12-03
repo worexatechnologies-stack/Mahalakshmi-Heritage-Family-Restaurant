@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { 
@@ -20,24 +20,30 @@ import Toast from "@/components/Toast";
 import { restaurantInfo } from "@/data/restaurantData";
 // import { processRazorpayPayment } from "@/lib/razorpay";
 import { submitTableBooking } from "@/lib/booking";
+import { getUpcomingSundayEvent } from "@/lib/sundayEvent";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    date: new Date().toISOString().split("T")[0],
     time: "19:30",
     seats: "4 Seats (Family Table)",
     seating: "Executive Family AC Hall",
     notes: ""
   });
 
+  const [sundayLabel, setSundayLabel] = useState("");
   const [bookingRef, setBookingRef] = useState("");
+  const [bookedEventDate, setBookedEventDate] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
   const [isToastVisible, setIsToastVisible] = useState(false);
+
+  useEffect(() => {
+    setSundayLabel(getUpcomingSundayEvent().displayDate);
+  }, []);
 
   const showToast = (message) => {
     setToastMessage(message);
@@ -56,6 +62,7 @@ export default function ContactPage() {
         formData,
         onSuccess: (bookingInfo) => {
           setBookingRef(bookingInfo.bookingRef);
+          setBookedEventDate(bookingInfo.eventDate || sundayLabel);
           setIsSubmitting(false);
           setIsSubmitted(true);
           showToast(`Table booking request sent! (Ref #${bookingInfo.bookingRef})`);
@@ -77,7 +84,6 @@ export default function ContactPage() {
       name: "",
       phone: "",
       email: "",
-      date: new Date().toISOString().split("T")[0],
       time: "19:30",
       seats: "4 Seats (Family Table)",
       seating: "Executive Family AC Hall",
@@ -145,7 +151,7 @@ export default function ContactPage() {
                   {/* Category Pill */}
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#cba158]/40 bg-[#cba158]/10 text-[10px] sm:text-xs uppercase font-mono tracking-widest text-[#cba158] font-bold shadow-sm">
                     <CalendarCheck className="w-3.5 h-3.5 text-[#cba158]" />
-                    <span>TABLE RESERVATIONS</span>
+                    <span>SUNDAY EVENT RESERVATIONS</span>
                   </div>
 
                   {/* Headline & Subtitle */}
@@ -154,7 +160,7 @@ export default function ContactPage() {
                       Reserve Your Table
                     </h1>
                     <p className="mt-1.5 text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-md mx-auto lg:mx-0">
-                      Book your table for <span className="text-[#cba158] font-medium">Sunday Heritage Gala</span> or daily family dining.
+                      Reservations are exclusively for <span className="text-[#cba158] font-medium">{sundayLabel || "this Sunday"}&apos;s Heritage Gala</span>.
                     </p>
                   </div>
 
@@ -244,24 +250,8 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  {/* Row 3: Date, Time Slot, and Number of Seats */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    
-                    {/* Date */}
-                    <div>
-                      <label className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-200 mb-1">
-                        Date <span className="text-[#cba158]">*</span>
-                      </label>
-                      <input
-                        type="date"
-                        required
-                        suppressHydrationWarning
-                        min={new Date().toISOString().split("T")[0]}
-                        value={formData.date}
-                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                        className="w-full h-11 sm:h-12 bg-[#1a1916] border border-white/15 focus:border-[#cba158] rounded-xl px-3 text-xs sm:text-sm text-white focus:outline-none cursor-pointer transition shadow-inner"
-                      />
-                    </div>
+                  {/* Row 3: Time Slot and Number of Seats (Sunday Event Only) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                     {/* Time Slot */}
                     <div>
@@ -389,9 +379,9 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <span className="text-[10px] text-neutral-400 uppercase font-mono tracking-wider flex items-center gap-1 mb-0.5">
-                    <CalendarCheck className="w-3.5 h-3.5 text-[#cba158]" /> Date
+                    <CalendarCheck className="w-3.5 h-3.5 text-[#cba158]" /> Event Date
                   </span>
-                  <span className="font-semibold text-white">{formData.date}</span>
+                  <span className="font-semibold text-white">{bookedEventDate || sundayLabel || "This Sunday"}</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-neutral-400 uppercase font-mono tracking-wider flex items-center gap-1 mb-0.5">

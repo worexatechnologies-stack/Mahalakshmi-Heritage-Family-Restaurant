@@ -1,27 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { X, CheckCircle2, CalendarCheck, Gift, RotateCcw, ShieldCheck } from "lucide-react";
 import { restaurantInfo } from "@/data/restaurantData";
 // import { processRazorpayPayment } from "@/lib/razorpay";
 import { submitTableBooking } from "@/lib/booking";
+import { getUpcomingSundayEvent } from "@/lib/sundayEvent";
 
 export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    date: new Date().toISOString().split("T")[0],
     time: "19:30",
     seats: "4 Seats (Family Table)",
     seating: "Executive Family AC Hall",
     notes: ""
   });
 
+  const [sundayLabel, setSundayLabel] = useState("");
   const [bookingRef, setBookingRef] = useState("");
+  const [bookedEventDate, setBookedEventDate] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    setSundayLabel(getUpcomingSundayEvent().displayDate);
+  }, []);
 
   if (!isOpen) return null;
 
@@ -34,6 +40,7 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
         formData,
         onSuccess: (bookingInfo) => {
           setBookingRef(bookingInfo.bookingRef);
+          setBookedEventDate(bookingInfo.eventDate || sundayLabel);
           setIsSubmitting(false);
           setIsSubmitted(true);
           if (onBookingSuccess) {
@@ -61,7 +68,6 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
       name: "",
       phone: "",
       email: "",
-      date: new Date().toISOString().split("T")[0],
       time: "19:30",
       seats: "4 Seats (Family Table)",
       seating: "Executive Family AC Hall",
@@ -96,7 +102,7 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
               <div>
                 <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-[#cba158] font-bold">
                   <CalendarCheck className="w-3.5 h-3.5 text-[#cba158]" />
-                  <span>SUNDAY EVENT TABLE</span>
+                  <span>SUNDAY EVENT &bull; {sundayLabel ? sundayLabel.toUpperCase() : "THIS SUNDAY"}</span>
                 </div>
                 <h3 className="font-serif text-base sm:text-xl text-[#f4ede4] uppercase tracking-wide leading-tight">
                   Reserve Your Table
@@ -161,22 +167,8 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
               </div>
             </div>
 
-            {/* Row 2: Date & Time Slot */}
+            {/* Row 2: Time Slot & Number of Seats (Sunday Event Only) */}
             <div className="grid grid-cols-2 gap-2 sm:gap-3">
-              <div>
-                <label className="block text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1">
-                  Date <span className="text-[#cba158]">*</span>
-                </label>
-                <input
-                  type="date"
-                  required
-                  suppressHydrationWarning
-                  min={new Date().toISOString().split("T")[0]}
-                  value={formData.date}
-                  onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                  className="w-full h-9 sm:h-10 bg-[#1c1c20] border border-white/15 focus:border-[#cba158] rounded-xl px-2 sm:px-3 text-xs sm:text-sm text-white focus:outline-none cursor-pointer transition shadow-inner"
-                />
-              </div>
               <div>
                 <label className="block text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1">
                   Time Slot <span className="text-[#cba158]">*</span>
@@ -196,10 +188,6 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
                   <option value="21:00">09:00 PM (Dinner)</option>
                 </select>
               </div>
-            </div>
-
-            {/* Row 3: Number of Seats & Email Address */}
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
               <div>
                 <label className="block text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1">
                   No. of Seats <span className="text-[#cba158]">*</span>
@@ -217,18 +205,20 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
                   <option value="8+ Seats (Private Dining)">8+ Seats (Banquet)</option>
                 </select>
               </div>
-              <div>
-                <label className="block text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1">
-                  Email <span className="text-neutral-500 text-[9px] normal-case">(Optional)</span>
-                </label>
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="ramesh@example.com"
-                  className="w-full h-9 sm:h-10 bg-[#1c1c20] border border-white/15 focus:border-[#cba158] rounded-xl px-2.5 sm:px-3 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none transition shadow-inner"
-                />
-              </div>
+            </div>
+
+            {/* Row 3: Email Address */}
+            <div>
+              <label className="block text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1">
+                Email <span className="text-neutral-500 text-[9px] normal-case">(Optional)</span>
+              </label>
+              <input
+                type="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                placeholder="ramesh@example.com"
+                className="w-full h-9 sm:h-10 bg-[#1c1c20] border border-white/15 focus:border-[#cba158] rounded-xl px-2.5 sm:px-3 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none transition shadow-inner"
+              />
             </div>
 
             {/* Row 4: Special Requests / Occasion Notes */}
@@ -330,8 +320,8 @@ export default function ReservationModal({ isOpen, onClose, onBookingSuccess }) 
                 <span className="font-semibold text-white truncate block">{formData.seats}</span>
               </div>
               <div>
-                <span className="text-[10px] text-neutral-400 uppercase tracking-wider block mb-0.5">Date</span>
-                <span className="font-semibold text-white truncate block">{formData.date}</span>
+                <span className="text-[10px] text-neutral-400 uppercase tracking-wider block mb-0.5">Event Date</span>
+                <span className="font-semibold text-white truncate block">{bookedEventDate || sundayLabel || "This Sunday"}</span>
               </div>
               <div>
                 <span className="text-[10px] text-neutral-400 uppercase tracking-wider block mb-0.5">Time</span>
